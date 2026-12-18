@@ -1,22 +1,56 @@
 
 #include "raylib.h"
+#include <string>
+using namespace std;
+
+// ------------------------------------------
+// CONSTANTS
+// ------------------------------------------
 
 const int SIZE = 24;
 const int CELL = 18;
+
 const int WINDOW_WIDTH = 1200;
 const int WINDOW_HEIGHT = 760;
+
+const int TOTAL_COLORS = 9;
+
+// ------------------------------------------
+// STUDENT AND PROJECT INFORMATION
+// ------------------------------------------
+
+string galleryTitle = "RETRO GAMING CONTROLLER";
+string galleryTheme = "ORIGINAL PIXEL ART DESIGN";
+string cardLabel = "CARD NO: 01";
+
+string studentName = "Tayaba Mahmood";
+string registrationNumber = "230201122";
+string sectionName = "CS7 A";
+
+// ------------------------------------------
+// 2D ARRAY AND 1D ARRAYS
+// ------------------------------------------
 
 int art[24][24] = {0};
 int colorCounts[9] = {0};
 
-const char* colorNames[9] =
+string colorNames[9] =
 {
-    "Background", "Outline", "Controller Grey",
-    "Highlight", "Red Button", "Blue Button",
-    "Yellow Button", "Green Button", "White"
+    "Background",
+    "Outline",
+    "Controller Grey",
+    "Highlight",
+    "Red Button",
+    "Blue Button",
+    "Yellow Button",
+    "Green Button",
+    "White"
 };
 
-// Create the pixel artwork
+// ------------------------------------------
+// CREATE ORIGINAL PIXEL ART
+// ------------------------------------------
+
 void createArtwork()
 {
     int leftEdge[24] =
@@ -34,9 +68,11 @@ void createArtwork()
     // Main controller body
     for (int row = 5; row <= 20; row++)
     {
-        for (int col = leftEdge[row]; col <= rightEdge[row]; col++)
+        for (int col = leftEdge[row];
+             col <= rightEdge[row]; col++)
         {
-            if (col == leftEdge[row] || col == rightEdge[row] ||
+            if (col == leftEdge[row] ||
+                col == rightEdge[row] ||
                 row == 5 || row == 20)
             {
                 art[row][col] = 1;
@@ -66,13 +102,14 @@ void createArtwork()
         }
     }
 
+    // White D-pad centre
     art[11][7] = 8;
     art[12][6] = 8;
     art[12][7] = 8;
     art[12][8] = 8;
     art[13][7] = 8;
 
-    // Action buttons
+    // Four action buttons
     art[10][17] = 4;
     art[12][19] = 5;
     art[14][17] = 7;
@@ -83,92 +120,165 @@ void createArtwork()
     art[15][13] = 8;
 }
 
-// Switch-based colour mapper
+// ------------------------------------------
+// SWITCH-BASED COLOUR MAPPER
+// ------------------------------------------
+
 Color getPixelColor(int code)
 {
     switch (code)
     {
-        case 0: return Color{18, 22, 35, 255};
-        case 1: return Color{20, 20, 25, 255};
-        case 2: return Color{100, 110, 130, 255};
-        case 3: return Color{190, 200, 215, 255};
-        case 4: return RED;
-        case 5: return BLUE;
-        case 6: return YELLOW;
-        case 7: return GREEN;
-        case 8: return RAYWHITE;
-        default: return BLACK;
+        case 0:
+            return Color{18, 22, 35, 255};
+
+        case 1:
+            return Color{20, 20, 25, 255};
+
+        case 2:
+            return Color{100, 110, 130, 255};
+
+        case 3:
+            return Color{190, 200, 215, 255};
+
+        case 4:
+            return RED;
+
+        case 5:
+            return BLUE;
+
+        case 6:
+            return YELLOW;
+
+        case 7:
+            return GREEN;
+
+        case 8:
+            return RAYWHITE;
+
+        default:
+            return BLACK;
     }
 }
 
-// Calculate colour counts dynamically
+// ------------------------------------------
+// DYNAMIC COLOUR COUNTING
+// ------------------------------------------
+
 void countColors()
 {
-    for (int i = 0; i < 9; i++)
+    // Reset counts
+    for (int i = 0; i < TOTAL_COLORS; i++)
     {
         colorCounts[i] = 0;
     }
 
+    // Scan every cell in the 2D array
     for (int row = 0; row < SIZE; row++)
     {
         for (int col = 0; col < SIZE; col++)
         {
             int code = art[row][col];
-            colorCounts[code]++;
+
+            if (code >= 0 && code < TOTAL_COLORS)
+            {
+                colorCounts[code]++;
+            }
         }
     }
 }
 
-// Draw a labelled panel
+// ------------------------------------------
+// DRAW GUI PANEL
+// ------------------------------------------
+
 void drawPanel(int x, int y, int width, int height,
-               const char* heading)
+               string heading)
 {
-    DrawRectangle(x, y, width, height,
-                  Color{28, 34, 50, 255});
+    DrawRectangle(
+        x, y, width, height,
+        Color{28, 34, 50, 255}
+    );
 
-    DrawRectangleLines(x, y, width, height,
-                       Color{75, 90, 115, 255});
+    DrawRectangleLines(
+        x, y, width, height,
+        Color{75, 90, 115, 255}
+    );
 
-    DrawText(heading, x + 18, y + 12, 20, SKYBLUE);
+    DrawText(
+        heading.c_str(),
+        x + 18, y + 12, 20, SKYBLUE
+    );
 }
+
+// ------------------------------------------
+// MAIN FUNCTION
+// ------------------------------------------
 
 int main()
 {
+    // Generate artwork and calculate statistics
     createArtwork();
     countColors();
 
-    InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT,
-               "Pixel Art Gallery");
+    // Initialize GUI window
+    InitWindow(
+        WINDOW_WIDTH,
+        WINDOW_HEIGHT,
+        "Pixel Art Gallery"
+    );
 
     SetTargetFPS(60);
 
+    // Main application loop
     while (!WindowShouldClose())
     {
         BeginDrawing();
 
         ClearBackground(Color{18, 22, 35, 255});
 
+        // ----------------------------------
         // 1. OUTER FRAME
-        DrawRectangleLines(15, 15, 1170, 730,
-                           Color{100, 120, 150, 255});
+        // ----------------------------------
 
+        DrawRectangleLines(
+            15, 15, 1170, 730,
+            Color{100, 120, 150, 255}
+        );
+
+        // ----------------------------------
         // 2. HEADER SECTION
-        drawPanel(30, 30, 1140, 100,
-                  "PIXEL ART GALLERY");
+        // ----------------------------------
 
-        DrawText("RETRO GAMING CONTROLLER",
-                 390, 75, 25, RAYWHITE);
+        drawPanel(
+            30, 30, 1140, 100,
+            "PIXEL ART GALLERY"
+        );
 
-        DrawText("ORIGINAL PIXEL ART DESIGN",
-                 440, 108, 14, LIGHTGRAY);
+        DrawText(
+            galleryTitle.c_str(),
+            390, 75, 25, RAYWHITE
+        );
 
+        DrawText(
+            galleryTheme.c_str(),
+            440, 108, 14, LIGHTGRAY
+        );
+
+        // ----------------------------------
         // 3. LEFT PIXEL ART CANVAS
-        drawPanel(30, 145, 490, 535,
-                  "ARTWORK CANVAS");
+        // ----------------------------------
 
-        DrawRectangle(60, 185, 432, 432,
-                      Color{35, 42, 60, 255});
+        drawPanel(
+            30, 145, 490, 535,
+            "ARTWORK CANVAS"
+        );
 
+        DrawRectangle(
+            60, 185, 432, 432,
+            Color{35, 42, 60, 255}
+        );
+
+        // Draw every pixel using nested loops
         for (int row = 0; row < SIZE; row++)
         {
             for (int col = 0; col < SIZE; col++)
@@ -176,51 +286,80 @@ int main()
                 int x = 60 + col * CELL;
                 int y = 185 + row * CELL;
 
-                DrawRectangle(x, y, CELL, CELL,
-                              getPixelColor(art[row][col]));
+                DrawRectangle(
+                    x, y, CELL, CELL,
+                    getPixelColor(art[row][col])
+                );
 
-                DrawRectangleLines(x, y, CELL, CELL,
-                                   Color{38, 44, 60, 255});
+                DrawRectangleLines(
+                    x, y, CELL, CELL,
+                    Color{38, 44, 60, 255}
+                );
             }
         }
 
-        DrawText("GRID SIZE: 24 x 24",
-                 180, 635, 18, LIGHTGRAY);
+        DrawText(
+            "GRID SIZE: 24 x 24",
+            180, 635, 18, LIGHTGRAY
+        );
 
-        // 4. RIGHT COLOUR LEGEND AND STATISTICS
-        drawPanel(540, 145, 630, 535,
-                  "COLOUR LEGEND & STATISTICS");
+        // ----------------------------------
+        // 4. RIGHT COLOUR LEGEND
+        // ----------------------------------
 
-        DrawText("COLOUR PALETTE",
-                 565, 185, 18, RAYWHITE);
+        drawPanel(
+            540, 145, 630, 535,
+            "COLOUR LEGEND & STATISTICS"
+        );
 
-        DrawText("COUNT",
-                 1040, 185, 16, SKYBLUE);
+        DrawText(
+            "COLOUR PALETTE",
+            565, 185, 18, RAYWHITE
+        );
 
-        for (int i = 0; i < 9; i++)
+        DrawText(
+            "COUNT",
+            1040, 185, 16, SKYBLUE
+        );
+
+        // Display palette and dynamic counts
+        for (int i = 0; i < TOTAL_COLORS; i++)
         {
             int y = 220 + i * 32;
 
-            DrawRectangle(570, y, 24, 24,
-                          getPixelColor(i));
+            DrawRectangle(
+                570, y, 24, 24,
+                getPixelColor(i)
+            );
 
-            DrawRectangleLines(570, y, 24, 24,
-                               RAYWHITE);
+            DrawRectangleLines(
+                570, y, 24, 24,
+                RAYWHITE
+            );
 
-            DrawText(colorNames[i],
-                     610, y + 3, 16, LIGHTGRAY);
+            DrawText(
+                colorNames[i].c_str(),
+                610, y + 3, 16, LIGHTGRAY
+            );
 
-            DrawText(TextFormat("%d", colorCounts[i]),
-                     1055, y + 3, 17, RAYWHITE);
+            DrawText(
+                TextFormat("%d", colorCounts[i]),
+                1055, y + 3, 17, RAYWHITE
+            );
         }
 
-        // Dynamic statistics
+        // ----------------------------------
+        // DYNAMIC ARTWORK STATISTICS
+        // ----------------------------------
+
         int totalCells = SIZE * SIZE;
-        int artworkPixels = totalCells - colorCounts[0];
+
+        int artworkPixels =
+            totalCells - colorCounts[0];
 
         int colorsUsed = 0;
 
-        for (int i = 0; i < 9; i++)
+        for (int i = 0; i < TOTAL_COLORS; i++)
         {
             if (colorCounts[i] > 0)
             {
@@ -228,45 +367,74 @@ int main()
             }
         }
 
-        DrawLine(565, 525, 1145, 525, SKYBLUE);
+        DrawLine(
+            565, 525, 1145, 525,
+            SKYBLUE
+        );
 
-        DrawText("ARTWORK STATISTICS",
-                 565, 540, 18, SKYBLUE);
+        DrawText(
+            "ARTWORK STATISTICS",
+            565, 540, 18, SKYBLUE
+        );
 
-        DrawText(TextFormat("Total Grid Cells: %d",
-                            totalCells),
-                 575, 575, 17, RAYWHITE);
+        DrawText(
+            TextFormat("Total Grid Cells: %d", totalCells),
+            575, 575, 17, RAYWHITE
+        );
 
-        DrawText(TextFormat("Artwork Pixels: %d",
-                            artworkPixels),
-                 575, 605, 17, RAYWHITE);
+        DrawText(
+            TextFormat("Artwork Pixels: %d", artworkPixels),
+            575, 605, 17, RAYWHITE
+        );
 
-        DrawText(TextFormat("Colours Used: %d",
-                            colorsUsed),
-                 575, 635, 17, RAYWHITE);
+        DrawText(
+            TextFormat("Colours Used: %d", colorsUsed),
+            575, 635, 17, RAYWHITE
+        );
 
+        // ----------------------------------
         // 5. STUDENT INFORMATION FOOTER
-        DrawRectangle(30, 690, 1140, 45,
-                      Color{28, 34, 50, 255});
+        // ----------------------------------
 
-        DrawRectangleLines(30, 690, 1140, 45,
-                           Color{75, 90, 115, 255});
+        DrawRectangle(
+            30, 690, 1140, 45,
+            Color{28, 34, 50, 255}
+        );
 
-        DrawText("STUDENT INFORMATION",
-                 48, 703, 18, SKYBLUE);
+        DrawRectangleLines(
+            30, 690, 1140, 45,
+            Color{75, 90, 115, 255}
+        );
 
-        DrawText("Tayaba Mahmood",
-                 340, 703, 16, RAYWHITE);
+        DrawText(
+            "STUDENT INFORMATION",
+            48, 703, 18, SKYBLUE
+        );
 
-        DrawText("230201122",
-                 610, 703, 16, RAYWHITE);
+        DrawText(
+            studentName.c_str(),
+            310, 703, 16, RAYWHITE
+        );
 
-        DrawText("CS7 A",
-                 900, 703, 16, RAYWHITE);
+        DrawText(
+            registrationNumber.c_str(),
+            540, 703, 16, RAYWHITE
+        );
+
+        DrawText(
+            sectionName.c_str(),
+            760, 703, 16, RAYWHITE
+        );
+
+        DrawText(
+            cardLabel.c_str(),
+            970, 703, 16, SKYBLUE
+        );
 
         EndDrawing();
     }
 
+    // Close application safely
     CloseWindow();
 
     return 0;
